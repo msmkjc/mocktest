@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyQuiz — Staff Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ══ LOGIN SCREEN ══════════════════════════════════════════ -->
+  <div id="loginScreen">
+    <div class="staff-login-card">
+      <div class="staff-logo">🔐</div>
+      <h2 class="staff-login-title">Staff Login</h2>
+      <p class="staff-login-sub">Enter your credentials to access the results dashboard.</p>
+
+      <div class="input-icon-wrap">
+        <span class="input-icon">👤</span>
+        <input type="text" id="loginUsername" placeholder="Username" autocomplete="off" />
+      </div>
+
+      <div class="input-icon-wrap">
+        <span class="input-icon">🔑</span>
+        <input type="password" id="loginPassword" placeholder="Password" />
+      </div>
+
+      <button class="btn-primary" id="loginBtn" style="margin-top:8px">Login</button>
+
+      <p style="margin-top:18px; font-size:.75rem; color:var(--text-muted);">
+        Default: <strong>admin</strong> / <strong>staff@2025</strong><br>
+        Change in <code>js/config.js</code>
+      </p>
+    </div>
+  </div>
+
+  <!-- ══ DASHBOARD (hidden until login) ════════════════════════ -->
+  <div id="dashboardScreen" class="dashboard-wrap" style="display:none">
+
+    <!-- Navbar -->
+    <div class="dash-nav">
+      <div class="dash-nav-title">
+        🐍 PyQuiz &nbsp;·&nbsp; Staff Dashboard
+      </div>
+      <div class="dash-nav-right">
+        <span class="dash-count" id="totalCountBadge">0 Submissions</span>
+        <button class="btn-logout" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+
+    <!-- Summary cards -->
+    <div class="dash-summary">
+      <div class="summary-card">
+        <div class="summary-val" id="sumTotal">0</div>
+        <div class="summary-key">Total Students</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-val" id="sumAvg" style="color:#4361ee">0%</div>
+        <div class="summary-key">Average Score</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-val" id="sumHigh" style="color:#22c55e">0%</div>
+        <div class="summary-key">Highest Score</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-val" id="sumPass" style="color:#f59e0b">0</div>
+        <div class="summary-key">Passed (≥40%)</div>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="dash-toolbar">
+      <div class="dash-search">
+        <span class="dash-search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search by name, school…" />
+      </div>
+
+      <div class="dash-filter-group">
+        <div style="position:relative">
+          <select id="groupFilter">
+            <option value="">All Groups</option>
+            <option value="12th - Bio Maths">12th - Bio Maths</option>
+            <option value="12th - Computer Science">12th - Computer Science</option>
+            <option value="12th - Commerce">12th - Commerce</option>
+            <option value="12th - Arts">12th - Arts</option>
+            <option value="12th - Vocational">12th - Vocational</option>
+          </select>
+          <span style="position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--text-muted)">▾</span>
+        </div>
+
+        <button class="btn-refresh" id="refreshBtn">⟳ Refresh</button>
+        <button class="btn-export" id="exportBtn">⬇ Export CSV</button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+      <div class="table-loading" id="tableLoader">Loading results…</div>
+
+      <table class="results-table" id="resultsTable" style="display:none">
+        <thead>
+          <tr>
+            <th data-col="no">#</th>
+            <th data-col="studentName">Student Name</th>
+            <th data-col="schoolName">School</th>
+            <th data-col="group">Group</th>
+            <th data-col="contactNumber">Contact</th>
+            <th data-col="emailId">Email</th>
+            <th data-col="score">Score</th>
+            <th data-col="percentage">%</th>
+            <th data-col="timeTaken">Time Taken</th>
+            <th data-col="submittedAt">Submitted At</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBody"></tbody>
+      </table>
+
+      <div class="no-data" id="noData" style="display:none">
+        No submissions found yet.
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/config.js"></script>
+  <script src="utils/helpers.js"></script>
+  <script src="services/api.js"></script>
+  <script src="js/staff.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Quiz Competition</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── Quiz Card ── -->
+  <div class="quiz-card">
+    <div class="quiz-topbar">
+      <span class="quiz-topbar-title">Python Quiz &nbsp;·&nbsp; <span id="studentNameDisplay">Student</span></span>
+      <div class="timer-wrap" id="timerWrap">
+        ⏱ <span id="timerDisplay">60:00</span>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+
+    <div class="quiz-body">
+      <div class="q-meta">
+        <span class="q-number" id="qLabel">Question 01</span>
+        <span class="q-count">Question <span id="currentQ">1</span> of <span id="totalQ">50</span></span>
+      </div>
+
+      <div class="question-text" id="questionText">Loading…</div>
+
+      <ul class="options-list" id="optionsList"></ul>
+
+      <div class="quiz-nav">
+        <button class="btn-nav" id="prevBtn" disabled>← Previous</button>
+        <button class="btn-nav" id="nextBtn">Next →</button>
+        <button class="btn-submit" id="submitBtn">Submit Quiz</button>
+      </div>
+    </div>
+
+    <div class="palette-wrap">
+      <div class="palette-label">Question Navigator</div>
+      <div class="palette-grid" id="paletteGrid"></div>
+    </div>
+  </div>
+
+  <!-- ── Success Popup Modal ── -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <div class="modal-icon">
+        <div class="modal-check-icon">✓</div>
+      </div>
+      <h2 class="modal-title">Submitted Successfully!</h2>
+      <p class="modal-sub" id="modalSub">Your quiz has been submitted.</p>
+      <button class="btn-primary" id="modalHomeBtn">Back to Home</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data/questions.js"></script>
+  <script src="js/config.js"></script>
+  <script src="utils/helpers.js"></script>
+  <script src="services/api.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

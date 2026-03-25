@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Quiz Competition</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="card">
+    <h1 class="page-title">Python Quiz Competition</h1>
+
+    <div class="form-group">
+      <input type="text" id="studentName" placeholder="Student Name" autocomplete="off" />
+    </div>
+
+    <div class="form-group">
+      <input type="text" id="schoolName" placeholder="School Name" autocomplete="off" />
+    </div>
+
+    <div class="form-group">
+      <input type="tel" id="contactNumber" placeholder="Contact Number" autocomplete="off" maxlength="10" />
+    </div>
+
+    <div class="form-group">
+      <input type="tel" id="whatsappNumber" placeholder="WhatsApp Number" autocomplete="off" maxlength="10" />
+    </div>
+
+    <div class="form-group">
+      <div class="select-wrap">
+        <select id="selectGroup">
+          <option value="" disabled selected>Select Group</option>
+          <option value="12th - Bio Maths">12th - Bio Maths</option>
+          <option value="12th - Computer Science">12th - Computer Science</option>
+          <option value="12th - Commerce">12th - Commerce</option>
+          <option value="12th - Arts">12th - Arts</option>
+          <option value="12th - Vocational">12th - Vocational</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-primary" id="startBtn">Start Now</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="utils/helpers.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>
